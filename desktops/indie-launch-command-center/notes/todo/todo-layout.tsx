@@ -69,7 +69,7 @@ export default function TodoLayout() {
         }
     };
     const action = useMutation();
-    const toggle = useMutation(mutations.toggleTodo, { query: summary, key: input => input.id });
+    const toggle = useMutation(mutations.updateStatus, { query: summary, key: input => input.id });
     const remove = useMutation(mutations.removeTodo, { query: summary, key: input => input.id });
     const move = useMutation(mutations.moveTodo, { query: summary, key: input => input.id });
     const clear = useMutation(mutations.clearCompleted, { query: summary });
@@ -122,13 +122,12 @@ export default function TodoLayout() {
         setToast(msg);
         setTimeout(() => setToast(null), 2500);
     };
-    const handleToggle = (id: string) => {
-        const item = items.find(item => item.id === id);
-        if (!item || itemBusy(id))
+    const handleToggle = (item: TodoCardItem, pressed: boolean) => {
+        if (itemBusy(item.id))
             return;
-        const status = item.status === 'done' ? 'todo' : 'done';
-        setMobileLane(status);
-        return optimistic.run({ id, status }, () => toggle.mutate({ id }), () => Promise.all([pages[item.status].refresh(), pages[status].refresh()]).then(() => { }));
+        const input = { id: item.id, status: pressed ? 'done' : 'todo' } as const;
+        setMobileLane(input.status);
+        return optimistic.run(input, () => toggle.mutate(input), () => Promise.all([pages[item.status].refresh(), pages[input.status].refresh()]).then(() => { }));
     };
     // ==========================================
     // 拖拽落位
@@ -276,7 +275,7 @@ export default function TodoLayout() {
                 }
             }} aria-current={taskId === item.id ? "true" : undefined} draggable={!itemBusy(item.id)} onDragStart={e => handleDragStart(e, item)} onDragEnd={handleDragEnd} style={{ opacity: draggingId === item.id ? .4 : 1, outline: taskId === item.id ? "2px solid var(--primary)" : undefined }}>
       <span className="folio-pin" aria-hidden="true"/>
-      <div className="folio-card-top"><Toggle className="folio-check" disabled={itemBusy(item.id)} aria-label={`${done ? ui("重新打开") : ui("完成")}：${item.title}`} pressed={done} onPressedChange={() => void handleToggle(item.id)}><i aria-hidden="true">{done && <SvgCheckMark size={12}/>}</i></Toggle><Button className="folio-title-button" onClick={() => openDetails(item)} onDoubleClick={event => { event.stopPropagation(); openDetails(item, true); }} aria-label={ui('查看待办：{p0}', { p0: item.title })} variant="link"><h3>{item.title}</h3></Button>{!!item.sources?.length && <Button className="folio-title-source" onClick={() => openDetails(item)} aria-label={ui('查看来源：{p0}', { p0: item.sourceLabel || ui('来源') })} variant="link"><TodoSourceLabel item={item} iconsOnly/></Button>}</div>
+      <div className="folio-card-top"><Toggle className="folio-check" disabled={itemBusy(item.id)} aria-label={`${done ? ui("重新打开") : ui("完成")}：${item.title}`} pressed={done} onPressedChange={pressed => void handleToggle(item, pressed)}><i aria-hidden="true">{done && <SvgCheckMark size={12}/>}</i></Toggle><Button className="folio-title-button" onClick={() => openDetails(item)} onDoubleClick={event => { event.stopPropagation(); openDetails(item, true); }} aria-label={ui('查看待办：{p0}', { p0: item.title })} variant="link"><h3>{item.title}</h3></Button>{!!item.sources?.length && <Button className="folio-title-source" onClick={() => openDetails(item)} aria-label={ui('查看来源：{p0}', { p0: item.sourceLabel || ui('来源') })} variant="link"><TodoSourceLabel item={item} iconsOnly/></Button>}</div>
       {(item.priority === 'high' || !!item.dueDate) && <div className="folio-card-context">{item.priority === 'high' && <span className="folio-urgent">{ui('紧急')}</span>}{item.dueDate && <time>{item.dueDate}</time>}</div>}
       <footer className="folio-card-footer"><span className={`folio-item-state ${lane}`}>{COLUMNS.find(column => column.id === lane)?.title}</span><div>{(item.sessionCount ?? 0) > 0 ? <Button size="sm" variant="ghost" className="folio-open-session" aria-label={ui(runningItems.has(item.id) ? '打开正在运行的对话：{p0}' : '打开对话：{p0}', { p0: item.title })} onClick={() => openConversation(item)}>{ui('对话')} {runningItems.has(item.id) ? <span role="status">{ui('运行中')}</span> : <span aria-hidden="true">↗</span>}</Button> : <Button size="sm" variant="ghost" className="folio-open-session" disabled={delegatingItemId !== null} onClick={() => void handleDelegate(item)}>{delegatingItemId === item.id ? ui('提交中…') : item.hasDelegation ? ui('继续交付 ↗') : ui('交办 ↗')}</Button>}</div></footer>
     </div>;

@@ -53,10 +53,10 @@ function TaskDialog({ taskId }: {
     const navigate = useNavigate();
     const itemQuery = useQuery('item', { itemId: taskId });
     const item = itemQuery.data?.item;
-    const setStatus = useMutation(mutations.moveTodo, { query: itemQuery });
-    const remove = useMutation(mutations.removeTodo);
-    const archive = useMutation(mutations.setArchived);
-    const delegation = useMutation(actions.assignSession);
+    const setStatus = useMutation(mutations.moveTodo, { query: itemQuery, key: input => input.id });
+    const remove = useMutation(mutations.removeTodo, { key: input => input.id });
+    const archive = useMutation(mutations.setArchived, { key: input => input.itemId });
+    const delegation = useMutation(actions.assignSession, { key: input => input.itemId });
     const action = useMutation();
     const focusTarget = useRef<HTMLElement>(null);
     const editing = Boolean(useMatch('/notes/:noteId/tasks/:taskId/edit'));
@@ -66,19 +66,25 @@ function TaskDialog({ taskId }: {
     const detailPath = noteHref(metadata.id, `/tasks/${encodeURIComponent(taskId)}`);
     const openPage = (child: string) => navigate({ pathname: detailPath + child, search: location.search });
     const onNavigate = (open: () => Promise<unknown>) => { void action.run(open); };
-    const delegating = delegation.status === 'pending';
+    function navigateAfterWrite<T>(write: Promise<T | undefined>, open: (result: T) => void | Promise<void>) {
+        onNavigate(async () => {
+            const result = await write;
+            if (result !== undefined && focusTarget.current?.closest('dialog')?.open)
+                await open(result);
+        });
+    }
+    const delegating = delegation.statusFor(taskId) === 'pending';
     const assignmentStatus = delegating ? ui('提交中…') : delegation.status === 'success' && delegation.data?.itemId === taskId
         ? ui('已分配对话并提交执行') : undefined;
     const error = action.error ?? setStatus.error ?? remove.error ?? archive.error ?? delegation.error;
-    const busy = action.pending || setStatus.status === 'pending' || remove.status === 'pending' || archive.status === 'pending' || delegating;
+    const busy = action.pending || [setStatus, remove, archive].some(write => write.statusFor(taskId) === 'pending') || delegating;
     const tools = item ? [
         { label: ui('编辑待办'), kind: 'edit' as const, run: () => openPage('/edit') },
-        { label: delegating ? ui('提交中…') : item.hasDelegation ? ui('继续交付') : ui('交办'), kind: 'assign' as const, run: () => void action.run(async () => { const result = await delegation.mutate({ itemId: item.id }); if (result)
-                await host.openSession(result.sessionId); }) },
-        { label: item.archived ? ui('恢复待办') : ui('归档待办'), kind: item.archived ? 'restore' as const : 'archive' as const, run: () => void action.run(async () => { if (await archive.mutate({ itemId: item.id, archived: !item.archived }))
-                closePage(); }) },
-        { label: ui('删除待办'), kind: 'delete' as const, run: () => void action.run(async () => { if (await remove.mutate({ id: item.id }))
-                closePage(); }) },
+        { label: delegating ? ui('提交中…') : item.hasDelegation ? ui('继续交付') : ui('交办'), kind: 'assign' as const,
+            run: () => navigateAfterWrite(delegation.mutate({ itemId: item.id }), result => host.openSession(result.sessionId)) },
+        { label: item.archived ? ui('恢复待办') : ui('归档待办'), kind: item.archived ? 'restore' as const : 'archive' as const,
+            run: () => navigateAfterWrite(archive.mutate({ itemId: item.id, archived: !item.archived }), closePage) },
+        { label: ui('删除待办'), kind: 'delete' as const, run: () => navigateAfterWrite(remove.mutate({ id: item.id }), closePage) },
     ] : [];
     return <NoteDialog open routeOwned label={ui('待办详情')} className="folio-detail ui-palette" onOpenChange={open => { if (!open)
         closePage(); }}>

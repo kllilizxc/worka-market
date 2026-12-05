@@ -26,14 +26,15 @@ function CreateTaskForm({ status, onClose, onCreated }: {
     const draft = useTodoComposer('todo-column-create');
     const paste = useMutation();
     const [uploadPending, setUploadPending] = useState(false);
+    const attachmentsPending = uploadPending || paste.pending;
     const [saved, setSaved] = useState(false);
-    useEffect(() => { if (saved && !draft.dirty && !draft.saving && !uploadPending) {
+    useEffect(() => { if (saved && !draft.dirty && !draft.saving && !attachmentsPending) {
         onCreated();
         onClose();
-    } }, [saved, draft.dirty, draft.saving, uploadPending, onCreated, onClose]);
+    } }, [saved, draft.dirty, draft.saving, attachmentsPending, onCreated, onClose]);
     return <form className="folio-requirement-editor" onSubmit={async (event) => {
             event.preventDefault();
-            if (uploadPending)
+            if (attachmentsPending)
                 return;
             draft.set(value => ({ ...value, status }));
             if (await draft.save())
@@ -47,7 +48,7 @@ function CreateTaskForm({ status, onClose, onCreated }: {
     {(draft.error || paste.error) && <span role="alert">{(draft.error ?? paste.error)?.message}</span>}
     <footer className="folio-editor-footer"><div className="folio-editor-actions">
       <Button variant="ghost" type="button" disabled={draft.saving} onClick={event => event.currentTarget.closest('dialog')?.requestClose()}>{ui('取消')}</Button>
-      <Button variant="default" type="submit" disabled={draft.saving || uploadPending || (!draft.value.title.trim() && !draft.value.images.length && !draft.value.attachments.length)}>{draft.saving ? ui('提交中…') : ui('添加任务')}</Button>
+      <Button variant="default" type="submit" disabled={draft.saving || attachmentsPending || (!draft.value.title.trim() && !draft.value.images.length && !draft.value.attachments.length)}>{draft.saving ? ui('提交中…') : ui('添加任务')}</Button>
     </div></footer>
   </form>;
 }

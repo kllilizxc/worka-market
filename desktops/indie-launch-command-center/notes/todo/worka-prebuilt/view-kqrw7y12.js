@@ -1,0 +1,1 @@
+import{t}from"./entry-bv80kaca.js";import{defineNoteView as e}from"@realiz3r/worka-react";var p=e({compact:()=>(t("bd46qf6p"),import("./compact-bd46qf6p.js")),expanded:()=>(t("ftczpsp4"),import("./expanded-ftczpsp4.js")),compactSurface:"transparent"});export{p as default};

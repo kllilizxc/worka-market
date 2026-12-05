@@ -17,7 +17,7 @@ An interactive Todo note built on the DSH Workbench native contract.
    - `generateSuggestions` returns immediately after submitting a host-managed task. The completion handler writes suggestions; the note worker does not wait for the model.
 3. **Data and background actions**
    - `defineNote` in `model.ts` declares collections, configuration and update checks, with types inferred from schemas. Each Todo is persisted separately. Mutations atomically update items, counts, source indexes and events; actions validate files and make AI requests.
-   - UI actions: `addTodo`, `toggleTodo`, `removeTodo`, `clearCompleted`, `generateSuggestions`. Public connection capabilities include `upsertExternalItem`, `requestDelegation`, `recordProgress`, paginated `itemPage` and single-item `item` queries.
+   - The board checkbox sends its selected status through `updateStatus`, so two windows marking the same task complete leave it complete. Other UI actions include `addTodo`, `removeTodo`, `clearCompleted` and `generateSuggestions`. Public connection capabilities include `upsertExternalItem`, `requestDelegation`, `recordProgress`, paginated `itemPage` and single-item `item` queries.
 
 A linked native conversation starting a turn moves its current unfinished task to in-progress. A stale observation, an archived link or task, and a completed task are left unchanged. A conversation ending does not mark business work complete. The board shows when a linked conversation is currently running.
 
