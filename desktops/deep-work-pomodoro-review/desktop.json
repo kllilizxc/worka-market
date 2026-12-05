@@ -1,0 +1,190 @@
+{
+  "schemaVersion": 6,
+  "name": "深度工作番茄钟与周复盘台",
+  "camera": {
+    "x": 54,
+    "y": 76,
+    "scale": 1
+  },
+  "notes": [
+    {
+      "key": "timer",
+      "name": "心流专注计时台",
+      "source": {
+        "path": "notes/timer"
+      },
+      "initialDocuments": {
+        "blocks": {
+          "demo-01": {
+            "day": "2026-11-30",
+            "start": 1796001000000,
+            "end": 1796006400000,
+            "seconds": 5400,
+            "kind": "core",
+            "goal": "移到后台的索引构建流程，验证冷启动耗时",
+            "link": "https://docs.rs/tokio/latest/tokio/task/fn.spawn_blocking.html",
+            "interruptions": [
+              {
+                "reason": "卡壳",
+                "at": 1796001420000
+              }
+            ],
+            "demo": true
+          },
+          "demo-02": {
+            "day": "2026-11-30",
+            "start": 1796007900000,
+            "end": 1796009400000,
+            "seconds": 1500,
+            "kind": "admin",
+            "goal": "清理依赖更新提醒，整理下次发布待办",
+            "link": "https://keepachangelog.com/zh-CN/1.1.0/",
+            "interruptions": [
+              {
+                "reason": "消息",
+                "at": 1796008320000
+              }
+            ],
+            "demo": true
+          },
+          "demo-03": {
+            "day": "2026-12-01",
+            "start": 1796054400000,
+            "end": 1796057400000,
+            "seconds": 3000,
+            "kind": "core",
+            "goal": "复现论文中的消融实验，整理三组对照指标",
+            "link": "https://scikit-learn.org/stable/modules/model_evaluation.html",
+            "interruptions": [
+              {
+                "reason": "卡壳",
+                "at": 1796054820000
+              }
+            ],
+            "demo": true
+          },
+          "demo-04": {
+            "day": "2026-12-01",
+            "start": 1796057700000,
+            "end": 1796060700000,
+            "seconds": 3000,
+            "kind": "core",
+            "goal": "写完 SQLite 性能基准脚本与采样说明",
+            "link": "https://www.sqlite.org/eqp.html",
+            "interruptions": [],
+            "demo": true
+          }
+        }
+      },
+      "layout": {
+        "x": 436,
+        "y": 219,
+        "width": 300,
+        "height": 210,
+        "expandedWidth": 1040,
+        "expandedHeight": 900
+      }
+    },
+    {
+      "key": "review",
+      "name": "本周深度产出复盘",
+      "source": {
+        "path": "notes/review"
+      },
+      "initialDocuments": {
+        "blocks": {
+          "demo-01": {
+            "day": "2026-11-30",
+            "start": 1796001000000,
+            "end": 1796006400000,
+            "seconds": 5400,
+            "kind": "core",
+            "goal": "移到后台的索引构建流程，验证冷启动耗时",
+            "link": "https://docs.rs/tokio/latest/tokio/task/fn.spawn_blocking.html",
+            "interruptions": [
+              {
+                "reason": "卡壳",
+                "at": 1796001420000
+              }
+            ],
+            "demo": true
+          },
+          "demo-02": {
+            "day": "2026-11-30",
+            "start": 1796007900000,
+            "end": 1796009400000,
+            "seconds": 1500,
+            "kind": "admin",
+            "goal": "清理依赖更新提醒，整理下次发布待办",
+            "link": "https://keepachangelog.com/zh-CN/1.1.0/",
+            "interruptions": [
+              {
+                "reason": "消息",
+                "at": 1796008320000
+              }
+            ],
+            "demo": true
+          },
+          "demo-03": {
+            "day": "2026-12-01",
+            "start": 1796054400000,
+            "end": 1796057400000,
+            "seconds": 3000,
+            "kind": "core",
+            "goal": "复现论文中的消融实验，整理三组对照指标",
+            "link": "https://scikit-learn.org/stable/modules/model_evaluation.html",
+            "interruptions": [
+              {
+                "reason": "卡壳",
+                "at": 1796054820000
+              }
+            ],
+            "demo": true
+          },
+          "demo-04": {
+            "day": "2026-12-01",
+            "start": 1796057700000,
+            "end": 1796060700000,
+            "seconds": 3000,
+            "kind": "core",
+            "goal": "写完 SQLite 性能基准脚本与采样说明",
+            "link": "https://www.sqlite.org/eqp.html",
+            "interruptions": [],
+            "demo": true
+          }
+        }
+      },
+      "layout": {
+        "x": 760,
+        "y": 219,
+        "width": 300,
+        "height": 210,
+        "expandedWidth": 1040,
+        "expandedHeight": 900
+      }
+    }
+  ],
+  "relations": [
+    {
+      "key": "focus-archive",
+      "name": "专注完成 → 周复盘",
+      "goal": "每次收到 focus.completed，立即将该事件完整 payload 传给「本周深度产出复盘」的 archiveBlock，读取回执确认本次归档。",
+      "nodeKeys": [
+        "timer",
+        "review"
+      ],
+      "constraints": [
+        "以专注块 ID 幂等归档。只处理实际完成事件。禁止改写目标、时长、打断原因和产出链接。"
+      ],
+      "subscriptions": [
+        {
+          "nodeKey": "timer",
+          "events": [
+            "focus.completed"
+          ]
+        }
+      ],
+      "enabled": true
+    }
+  ]
+}

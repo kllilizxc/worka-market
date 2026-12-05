@@ -1,0 +1,149 @@
+{
+  "schemaVersion": 6,
+  "name": "个人订阅与续费防坑账本",
+  "camera": {
+    "x": 54,
+    "y": 76,
+    "scale": 1
+  },
+  "notes": [
+    {
+      "key": "ledger",
+      "name": "订阅服务总览与月度折算",
+      "source": {
+        "path": "notes/ledger"
+      },
+      "layout": {
+        "x": 436,
+        "y": 219,
+        "width": 300,
+        "height": 210,
+        "expandedWidth": 1040,
+        "expandedHeight": 900,
+        "pinned": false,
+        "groupId": "ledger-group"
+      },
+      "initialState": {
+        "rates": {
+          "USD": 7.2,
+          "EUR": 7.85,
+          "HKD": 0.92,
+          "JPY": 0.048
+        }
+      },
+      "initialDocuments": {
+        "subscriptions": {
+          "chatgpt-plus": {
+            "name": "ChatGPT Plus",
+            "category": "AI 工具",
+            "currency": "USD",
+            "amount": 20,
+            "period": "月付",
+            "next": "2026-12-06",
+            "auto": true
+          },
+          "notion-plus": {
+            "name": "Notion Plus · 个人工作区",
+            "category": "效率",
+            "currency": "USD",
+            "amount": 120,
+            "period": "年付",
+            "next": "2026-12-09",
+            "auto": true,
+            "review": {
+              "lastUsed": "2026-10-16",
+              "deadline": "2026-12-08",
+              "alternative": "导出 Markdown 到 Obsidian，需要协作时使用 Notion 免费版。"
+            },
+            "cancelled": {
+              "day": "2026-12-01",
+              "rate": 7.2,
+              "annual": 864
+            }
+          },
+          "portfolio-domain": {
+            "name": "个人作品集 .me 域名",
+            "category": "云基建",
+            "currency": "EUR",
+            "amount": 18,
+            "period": "年付",
+            "next": "2027-01-20",
+            "auto": true
+          },
+          "qq-music": {
+            "name": "QQ 音乐绿钻",
+            "category": "影音",
+            "currency": "CNY",
+            "amount": 18,
+            "period": "月付",
+            "next": "2026-12-21",
+            "auto": false
+          },
+          "vps-tokyo": {
+            "name": "东京云主机 · 个人站点",
+            "category": "云基建",
+            "currency": "USD",
+            "amount": 36,
+            "period": "季付",
+            "next": "2026-12-13",
+            "auto": true,
+            "review": {
+              "lastUsed": "2026-10-24",
+              "deadline": "2026-12-11",
+              "alternative": "迁移静态博客到 Cloudflare Pages，先备份数据库，再检查 DNS 与证书。"
+            }
+          }
+        }
+      }
+    },
+    {
+      "key": "review",
+      "name": "待评估取消与替代清单",
+      "source": {
+        "path": "notes/review"
+      },
+      "layout": {
+        "x": 760,
+        "y": 219,
+        "width": 300,
+        "height": 210,
+        "expandedWidth": 1040,
+        "expandedHeight": 900,
+        "pinned": false,
+        "groupId": "ledger-group"
+      },
+      "initialConfig": {
+        "ledger": "$workaNoteKey:ledger"
+      }
+    }
+  ],
+  "groups": [
+    {
+      "key": "ledger-group",
+      "name": "个人订阅与续费防坑账本",
+      "bounds": {
+        "x": 412,
+        "y": 161,
+        "width": 672,
+        "height": 292
+      }
+    }
+  ],
+  "relations": [
+    {
+      "key": "ledger-review",
+      "name": "个人订阅与续费防坑账本",
+      "goal": "从评估清单更新同一个订阅账本，联合呈现扣款、月均支出和节省。",
+      "constraints": [
+        "总览是订阅与退订历史唯一账本。",
+        "退订仅标记用户已经在服务商完成的操作。"
+      ],
+      "enabled": false,
+      "nodeKeys": [
+        "ledger",
+        "review"
+      ],
+      "subscriptions": []
+    }
+  ]
+}

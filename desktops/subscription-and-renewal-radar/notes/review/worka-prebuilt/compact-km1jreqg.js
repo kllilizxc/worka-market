@@ -1,0 +1,1 @@
+import{a,e,o,p,r}from"./entry-b7xw1hkg.js";import{jsx as m}from"react/jsx-runtime";function n(){let{data:t,error:d,linked:c}=r();return m(o,{name:a,children:d?m("p",{className:e,children:"读取账本失败，展开后可刷新。"}):t&&(c||t.rows.length)?m(p,{data:t,kind:"review"}):m("p",{className:e,children:c?"正在读取订阅账本…":"请连接订阅总览。"})})}export{n as default};

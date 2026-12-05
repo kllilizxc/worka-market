@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "codeVersion": "candidate-9a184131-95c5-4690-82cb-1e7744f46d93",
+  "status": "ready",
+  "files": [
+    "SKILL.md",
+    "references/api.d.ts",
+    "references/types/actions.d.ts",
+    "references/types/compact.d.ts",
+    "references/types/expanded.d.ts",
+    "references/types/model.d.ts",
+    "references/types/options.d.ts",
+    "references/types/view.d.ts"
+  ],
+  "diagnostics": [],
+  "skill": {
+    "name": "launch-room-feedback",
+    "description": "记录原话、渠道、情绪倾向和痛点主题。同主题按原声条数计数，任一记录标记优先处理后即可交办。"
+  },
+  "typeErrors": [
+    "actions.ts:81:3: error TS2345: Argument of type '(ctx: NoteActionContext<NoteModel<{ readonly feedback: { readonly schema: ZodObject<{ channel: ZodString; quote: ZodString; sentiment: ZodEnum<{ 中性: \"中性\"; 正面: \"正面\"; 负面: \"负面\"; }>; topic: ZodString; high: ZodBoolean; }, $strip>; }; readonly deliveries: { ...; }; }, undefined, {}, undefined, { ....' is not assignable to parameter of type '(context: NoteActionContext<NoteModel<{ readonly feedback: { readonly schema: ZodObject<{ channel: ZodString; quote: ZodString; sentiment: ZodEnum<{ 中性: \"中性\"; 正面: \"正面\"; 负面: \"负面\"; }>; topic: ZodString; high: ZodBoolean; }, $strip>; }; readonly deliveries: { ...; }; }, undefined, {}, undefined,...'."
+  ]
+}

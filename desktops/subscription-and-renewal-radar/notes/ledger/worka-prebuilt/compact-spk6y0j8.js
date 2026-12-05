@@ -1,0 +1,1 @@
+import{o,r,s,x}from"./entry-gxk1tpg0.js";import{QueryState as y,useNote as c}from"@realiz3r/worka-react";import{jsx as e}from"react/jsx-runtime";function d(){let t=r(),{useQuery:a}=c(),u=a("read",{today:t});return e(s,{name:o,children:e(y,{query:u,children:(m)=>e(x,{data:m,kind:"ledger"})})})}export{d as default};

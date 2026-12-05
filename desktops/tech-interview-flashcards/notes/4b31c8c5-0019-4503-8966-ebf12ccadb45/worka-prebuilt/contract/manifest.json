@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "codeVersion": "candidate-bb793b53-1f8b-48ff-974c-aef8f38602b4",
+  "status": "missing",
+  "files": [
+    "references/api.d.ts",
+    "references/types/actions.d.ts",
+    "references/types/clock.d.ts",
+    "references/types/compact.d.ts",
+    "references/types/expanded.d.ts",
+    "references/types/model.d.ts",
+    "references/types/schedule.d.ts",
+    "references/types/view.d.ts"
+  ],
+  "diagnostics": [
+    "No valid published SKILL.md"
+  ],
+  "typeErrors": []
+}
