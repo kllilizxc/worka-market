@@ -9291,29 +9291,7 @@ var sessionStarted = note.mutation({
   await saveItem(ctx, { ...business(row), status: "in_progress", completed: false }, input.itemId);
   return { moved: true };
 });
-var sessionActivityPage = note.query({
-  visibility: "private",
-  input: object({ itemIds: array(string2()).max(400) }),
-  output: object({ runningItemIds: array(string2()) })
-}, async (ctx, { itemIds }) => {
-  const items2 = [];
-  for (const id of new Set(itemIds)) {
-    const row = await ctx.db.get("items", id);
-    items2.push({ id, sessionIds: (row?.sessions ?? []).filter((link) => !link.archived).map((link) => link.sessionId) });
-  }
-  const ids = [...new Set(items2.flatMap((item2) => item2.sessionIds))].sort();
-  const running = new Set;
-  for (let offset = 0;offset < ids.length; offset += 100) {
-    const snapshot = await ctx.resources.read({ name: "extension.session-activity.live", input: { sessionIds: ids.slice(offset, offset + 100) } });
-    if (snapshot.error || !snapshot.data)
-      throw Error(snapshot.error ?? "对话状态尚未就绪");
-    const sessions = array(object({ id: string2(), status: string2() })).parse(snapshot.data);
-    for (const session of sessions)
-      if (session.status === "running")
-        running.add(session.id);
-  }
-  return { runningItemIds: items2.filter((item2) => item2.sessionIds.some((id) => running.has(id))).map((item2) => item2.id) };
-});
+var sessionActivityPage = note.query({ visibility: "private", input: object({ itemIds: array(string2()).max(400) }), output: object({ runningItemIds: array(string2()) }) }, async () => ({ runningItemIds: [] }));
 var unblockRequest = note.query({ visibility: "private", input: object({ itemId: string2() }), output: unblockActionSchema.nullable() }, async (ctx, { itemId }) => {
   const row = await ctx.db.get("items", itemId);
   return row && row.status === "blocking" && !row.archived ? row.unblockAction ?? null : null;

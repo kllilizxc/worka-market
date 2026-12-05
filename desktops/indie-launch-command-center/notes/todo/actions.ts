@@ -208,24 +208,7 @@ export const sessionStarted = note.mutation({
   return { moved: true };
 });
 
-export const sessionActivityPage = note.query({ visibility:'private',
-  input:z.object({itemIds:z.array(z.string()).max(400)}), output:z.object({runningItemIds:z.array(z.string())}),
-}, async (ctx, {itemIds}) => {
-  const items = [];
-  for (const id of new Set(itemIds)) {
-    const row = await ctx.db.get('items', id);
-    items.push({id, sessionIds:(row?.sessions ?? []).filter(link => !link.archived).map(link => link.sessionId)});
-  }
-  const ids = [...new Set(items.flatMap(item => item.sessionIds))].sort();
-  const running = new Set<string>();
-  for (let offset = 0; offset < ids.length; offset += 100) {
-    const snapshot = await ctx.resources.read({name:'extension.session-activity.live',input:{sessionIds:ids.slice(offset, offset + 100)}});
-    if (snapshot.error || !snapshot.data) throw Error(snapshot.error ?? '对话状态尚未就绪');
-    const sessions = z.array(z.object({id:z.string(),status:z.string()})).parse(snapshot.data);
-    for (const session of sessions) if (session.status === 'running') running.add(session.id);
-  }
-  return {runningItemIds:items.filter(item => item.sessionIds.some(id => running.has(id))).map(item => item.id)};
-});
+export const sessionActivityPage = note.query({ visibility: "private", input: z.object({ itemIds: z.array(z.string()).max(400) }), output: z.object({ runningItemIds: z.array(z.string()) }) }, async () => ({ runningItemIds: [] }));
 
 /** Host revalidates this source-owned proposal immediately before dispatch. */
 export const unblockRequest=note.query({visibility:'private',input:z.object({itemId:z.string()}),output:unblockActionSchema.nullable()},async(ctx,{itemId})=>{
