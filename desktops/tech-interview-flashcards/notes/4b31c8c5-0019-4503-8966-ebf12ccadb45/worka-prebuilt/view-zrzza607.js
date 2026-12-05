@@ -1,0 +1,1 @@
+import{e}from"./entry-gybsj9jx.js";import{defineNoteView as o}from"@realiz3r/worka-react";var t=o({compact:()=>(e("er07kkg8"),import("./compact-er07kkg8.js")),expanded:()=>(e("46791ehs"),import("./expanded-46791ehs.js")),routes:{recordKind:"cards"}});export{t as default};

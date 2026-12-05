@@ -1,0 +1,1 @@
+import{t}from"./entry-nmcfeg5c.js";import{jsx as a,jsxs as m}from"react/jsx-runtime";function e(){return a("main",{className:"min-h-full bg-background px-4 pb-8 pt-9 text-foreground sm:px-8",children:m("div",{className:"mx-auto max-w-2xl space-y-5",children:[a("h1",{className:"text-2xl font-semibold tracking-tight",children:"薄弱知识点热力榜"}),a(t,{})]})})}export{e as default};

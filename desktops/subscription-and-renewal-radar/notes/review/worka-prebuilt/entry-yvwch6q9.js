@@ -1,0 +1,2 @@
+var q,n,k,t=(f,c)=>{for(var[l,m,h]of q||[])for(var a=[f],o=globalThis,i=o.document,p,e,j,b,d;e=a.pop();)if(!n[e]&&(j=m[e])){n[e]=1;for(b=1;b<j.length;b++)a.push(h[j[b]]);if(!c&&e!==f&&(p=i&&i.head)){if(k===void 0)k=(b=i.querySelector("meta[property=csp-nonce]"))&&(b.nonce||b.getAttribute("nonce"))||"";if(d=i.createElement("link"),d.rel="modulepreload",d.crossOrigin="",k)d.nonce=k;d.href=new o.URL(j[0],l),p.appendChild(d)}}},g=(f,c,l,m)=>{for(var h={},a=0;a<c.length;a++)h[c[a]]=l[a];(q||=[]).push([f,h,c]),n||={},t(c[m],1)};
+export{t,g};

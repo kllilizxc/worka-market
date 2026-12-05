@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 6,
+  "version": "1.0.0",
+  "name": "独立产品发售与反馈作战室",
+  "camera": {
+    "x": 22,
+    "y": 28,
+    "scale": 0.8
+  },
+  "notes": [
+    {
+      "key": "checklist",
+      "name": "发售前夜检查单（Launch Checklist）",
+      "source": {
+        "path": "notes/checklist"
+      },
+      "layout": {
+        "x": 160,
+        "y": 160,
+        "width": 324,
+        "height": 210,
+        "expandedWidth": 880,
+        "expandedHeight": 850
+      }
+    },
+    {
+      "key": "feedback",
+      "name": "种子用户原声与痛点分拣",
+      "source": {
+        "path": "notes/feedback"
+      },
+      "layout": {
+        "x": 520,
+        "y": 160,
+        "width": 324,
+        "height": 210,
+        "expandedWidth": 880,
+        "expandedHeight": 850
+      },
+      "initialConfig": {
+        "todo": "$workaNoteKey:todo"
+      }
+    },
+    {
+      "key": "todo",
+      "name": "待办",
+      "source": {
+        "path": "notes/todo"
+      },
+      "layout": {
+        "x": 880,
+        "y": 160,
+        "width": 324,
+        "height": 210,
+        "expandedWidth": 880,
+        "expandedHeight": 850
+      }
+    }
+  ],
+  "groups": [],
+  "relations": [
+    {
+      "key": "triage-to-todo",
+      "name": "高优痛点 → 待办",
+      "goal": "从原声便笺提交高优主题，并在同桌待办核对落地。",
+      "constraints": [
+        "同一主题只建立一个待办事项。",
+        "交办由用户点击触发。"
+      ],
+      "nodeKeys": [
+        "feedback",
+        "todo"
+      ],
+      "enabled": false
+    }
+  ]
+}

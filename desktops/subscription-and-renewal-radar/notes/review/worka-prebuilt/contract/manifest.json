@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "codeVersion": "candidate-4c3c4125-3a23-4c70-b8d2-45975cb059dd",
+  "status": "missing",
+  "files": [
+    "references/api.d.ts",
+    "references/types/actions.d.ts",
+    "references/types/compact.d.ts",
+    "references/types/domain.d.ts",
+    "references/types/expanded.d.ts",
+    "references/types/model.d.ts",
+    "references/types/remote.d.ts",
+    "references/types/shared.d.ts",
+    "references/types/view.d.ts"
+  ],
+  "diagnostics": [
+    "No valid published SKILL.md"
+  ],
+  "typeErrors": []
+}
