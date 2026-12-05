@@ -32,9 +32,10 @@ export function RequirementEditor({ item, onClose }: {
     const displayed = useRef(false);
     useLayoutEffect(() => { displayed.current = true; return () => { displayed.current = false; }; }, []);
     const paste = useMutation();
+    const attachmentsPending = uploadPending || paste.pending;
     const [saved, setSaved] = useState<string>();
-    useEffect(() => { if (saved === item.id && !draft.dirty && !draft.saving && !uploadPending)
-        onClose(item.id); }, [saved, draft.dirty, draft.saving, uploadPending, item.id, onClose]);
+    useEffect(() => { if (saved === item.id && !draft.dirty && !draft.saving && !attachmentsPending)
+        onClose(item.id); }, [saved, draft.dirty, draft.saving, attachmentsPending, item.id, onClose]);
     const handlePaste = (event: React.ClipboardEvent<HTMLElement>) => void paste.run(async () => {
         const additions = await pasteClipboardImages(event);
         if (additions.length)
@@ -43,7 +44,7 @@ export function RequirementEditor({ item, onClose }: {
     const changed = draft.conflicted;
     return <form className="folio-requirement-editor" onSubmit={async (event) => {
             event.preventDefault();
-            if (removed || uploadPending)
+            if (removed || attachmentsPending)
                 return;
             if (await mutation.mutate() && displayed.current) {
                 setSaved(item.id);
@@ -56,7 +57,7 @@ export function RequirementEditor({ item, onClose }: {
     <footer className="folio-editor-footer">
       <div className="folio-editor-actions">
         <Button variant="ghost" type="button" disabled={draft.saving || uploadPending} onClick={() => { draft.reset(); onClose(item.id); }}>{ui.rich('取消')}</Button>
-        <Button variant="default" type="submit" disabled={draft.saving || uploadPending || !source.ready || removed || !draft.value.title.trim()}>{draft.saving ? ui('提交中…') : ui.rich('保存修改')}</Button>
+        <Button variant="default" type="submit" disabled={draft.saving || attachmentsPending || !source.ready || removed || !draft.value.title.trim()}>{draft.saving ? ui('提交中…') : ui.rich('保存修改')}</Button>
       </div>
     </footer>
   </form>;

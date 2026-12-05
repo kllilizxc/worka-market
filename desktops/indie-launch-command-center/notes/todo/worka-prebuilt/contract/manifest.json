@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "codeVersion": "2d0f54743f6a-5eb2fada",
+  "codeVersion": "1.0.0",
   "status": "ready",
   "files": [
     "SKILL.md",
@@ -54,7 +54,7 @@
     "compact.tsx:3:24: error TS2307: Cannot find module '@/components/ui/button' or its corresponding type declarations.",
     "create-task-dialog.tsx:2:24: error TS2307: Cannot find module '@/components/ui/button' or its corresponding type declarations.",
     "create-task-dialog.tsx:17:190: error TS7006: Parameter 'event' implicitly has an 'any' type.",
-    "create-task-dialog.tsx:49:78: error TS7006: Parameter 'event' implicitly has an 'any' type.",
+    "create-task-dialog.tsx:50:78: error TS7006: Parameter 'event' implicitly has an 'any' type.",
     "file-attachments.tsx:2:24: error TS2307: Cannot find module '@/components/ui/button' or its corresponding type declarations.",
     "item-details.tsx:3:24: error TS2307: Cannot find module '@/components/ui/button' or its corresponding type declarations.",
     "progress-timeline.tsx:1:24: error TS2307: Cannot find module '@/components/ui/button' or its corresponding type declarations.",
@@ -64,7 +64,7 @@
     "result-links.tsx:2:24: error TS2307: Cannot find module '@/components/ui/button' or its corresponding type declarations.",
     "source-label.tsx:2:24: error TS2307: Cannot find module '@/components/ui/button' or its corresponding type declarations.",
     "task-dialog.tsx:4:24: error TS2307: Cannot find module '@/components/ui/button' or its corresponding type declarations.",
-    "task-dialog.tsx:91:89: error TS7006: Parameter 'event' implicitly has an 'any' type.",
+    "task-dialog.tsx:97:89: error TS7006: Parameter 'event' implicitly has an 'any' type.",
     "task-fields.tsx:1:79: error TS2307: Cannot find module '@/components/ui/select' or its corresponding type declarations.",
     "task-fields.tsx:3:23: error TS2307: Cannot find module '@/components/ui/input' or its corresponding type declarations.",
     "task-fields.tsx:4:23: error TS2307: Cannot find module '@/components/ui/label' or its corresponding type declarations.",

@@ -22,15 +22,17 @@ export function TodoUnblockAction({ action, itemId, host }: {
     const [pending, setPending] = useState(false), [error, setError] = useState(''), [sent, setSent] = useState(false);
     return <section className="folio-detail-section" aria-label={ui('解除阻塞')}>
    <p>{action.request}</p>
-   <Button variant="secondary" disabled={pending || sent} onClick={async () => {
+   <Button variant="secondary" disabled={pending || sent} onClick={async event => {
             if (pending || sent)
                 return;
+            const trigger = event.currentTarget;
             setPending(true);
             setError('');
             try {
                 const result = await host.requestFromNote('unblockRequest', { itemId }, action.requestId);
                 setSent(true);
-                await host.openSession(result.sessionId);
+                if (trigger.isConnected && !trigger.closest('dialog:not([open])'))
+                    await host.openSession(result.sessionId);
             }
             catch (cause) {
                 setError(cause instanceof Error ? cause.message : String(cause));
