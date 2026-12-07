@@ -5,11 +5,12 @@
       "id": "kllilizxc/wechat",
       "name": "微信",
       "author": "kllilizxc",
-      "description": "一键初始化本机微信只读接入，由 Agent 准备读取组件；首次登录与 macOS 系统授权由本人完成。",
-      "source": "https://github.com/kllilizxc/dsh-worka-wechat/tree/db540552c3e0c005fc77ceff7046ed0027c95a50/template",
+      "description": "一键初始化本机微信只读接入，支持查看文字与本机附件（文件、图片、视频、语音）；首次登录与 macOS 系统授权由本人完成。",
+      "source": "https://github.com/kllilizxc/dsh-worka-wechat/tree/788e28a0ea58100c72670b06cf77ce0077200b82/template",
       "tags": [
         "微信",
         "消息",
+        "附件",
         "本机",
         "只读"
       ],
